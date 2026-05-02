@@ -12,6 +12,8 @@ An AI-powered drone security surveillance system built with YOLO11, ByteTrack, L
 ## Demo
 ![Drone Security Agent UI](assets/demo.png)
 
+**Source Video**: [Sample Drone Surveillance Footage](https://youtu.be/qqQzU-q8S2o)
+
 ## Installation
 
 1. **Clone the repository:**
