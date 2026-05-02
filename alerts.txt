@@ -1,0 +1,128 @@
+=== Sending to Security Agent ===
+
+Video: sample.mp4 | Duration: 08:02 (482.96s)
+Total unique tracks: 559
+
+=== Object counts ===
+  person: 276
+  car: 168
+  truck: 37
+  cell phone: 15
+  chair: 7
+  clock: 6
+  bicycle: 6
+  bus: 6
+  boat: 5
+  elephant: 3
+  fire hydrant: 3
+  bowl: 2
+  motorcycle: 2
+  bird: 2
+  umbrella: 2
+  tie: 2
+  cup: 1
+  tv: 1
+  microwave: 1
+  cow: 1
+  cake: 1
+  laptop: 1
+  bottle: 1
+  traffic light: 1
+  suitcase: 1
+  sports ball: 1
+  broccoli: 1
+  surfboard: 1
+  baseball glove: 1
+  backpack: 1
+  train: 1
+  dog: 1
+  bench: 1
+
+=== Key events (first 60 tracks with real timestamps) ===
+  car #1 — 00:00 to 00:02 (2.6s visible)
+  car #2 — 00:00 to 00:12 (12.1s visible)
+  car #3 — 00:00 to 00:02 (2.6s visible)
+  truck #4 — 00:01 to 00:01 (0.0s visible)
+  car #6 — 00:02 to 00:02 (0.5s visible)
+  truck #7 — 00:02 to 00:02 (0.1s visible)
+  cell phone #9 — 00:03 to 00:03 (0.0s visible)
+  car #15 — 00:04 to 00:07 (3.2s visible)
+  car #16 — 00:04 to 00:07 (3.2s visible)
+  car #17 — 00:04 to 00:07 (3.2s visible)
+  car #28 — 00:07 to 00:12 (4.4s visible)
+  car #40 — 00:12 to 00:15 (2.9s visible)
+  car #41 — 00:12 to 00:15 (2.9s visible)
+  car #42 — 00:12 to 00:12 (0.0s visible)
+  truck #47 — 00:14 to 00:16 (2.8s visible)
+  cup #54 — 00:15 to 00:15 (0.5s visible)
+  bowl #55 — 00:15 to 00:17 (1.7s visible)
+  tv #57 — 00:15 to 00:17 (1.7s visible)
+  cell phone #60 — 00:16 to 00:16 (0.1s visible)
+  microwave #64 — 00:16 to 00:16 (0.1s visible)
+  person #65 — 00:17 to 00:21 (4.2s visible)
+  car #66 — 00:18 to 00:21 (2.9s visible)
+  clock #75 — 00:19 to 00:19 (0.1s visible)
+  chair #79 — 00:19 to 00:21 (1.7s visible)
+  chair #80 — 00:19 to 00:20 (1.2s visible)
+  clock #82 — 00:19 to 00:19 (0.0s visible)
+  cell phone #83 — 00:20 to 00:25 (4.3s visible)
+  clock #90 — 00:21 to 00:21 (0.0s visible)
+  car #91 — 00:21 to 00:25 (3.2s visible)
+  car #92 — 00:21 to 00:26 (4.3s visible)
+  boat #97 — 00:25 to 00:25 (0.2s visible)
+  person #101 — 00:26 to 00:33 (6.8s visible)
+  chair #107 — 00:26 to 00:33 (6.6s visible)
+  clock #110 — 00:27 to 00:27 (0.2s visible)
+  cell phone #114 — 00:27 to 00:31 (3.6s visible)
+  clock #116 — 00:27 to 00:28 (0.1s visible)
+  cell phone #117 — 00:27 to 00:28 (0.5s visible)
+  car #141 — 00:35 to 00:36 (1.1s visible)
+  cow #142 — 00:35 to 00:36 (1.1s visible)
+  car #147 — 00:36 to 00:39 (2.6s visible)
+  person #148 — 00:36 to 00:37 (0.7s visible)
+  cake #165 — 00:43 to 00:45 (2.4s visible)
+  car #166 — 00:46 to 00:48 (2.5s visible)
+  car #171 — 00:47 to 00:48 (1.1s visible)
+  person #172 — 00:47 to 00:48 (1.1s visible)
+  bicycle #174 — 00:49 to 00:49 (0.0s visible)
+  person #175 — 00:49 to 00:49 (0.0s visible)
+  truck #179 — 00:49 to 00:49 (0.1s visible)
+  person #186 — 00:51 to 00:53 (1.7s visible)
+  car #187 — 00:51 to 00:53 (1.7s visible)
+  chair #191 — 00:52 to 00:52 (0.1s visible)
+  person #200 — 00:57 to 00:58 (1.1s visible)
+  car #201 — 00:57 to 01:02 (5.2s visible)
+  laptop #202 — 00:57 to 00:57 (0.0s visible)
+  car #205 — 01:00 to 01:02 (1.7s visible)
+  bottle #206 — 01:00 to 01:02 (1.3s visible)
+  person #208 — 01:02 to 01:05 (2.8s visible)
+  car #209 — 01:02 to 01:05 (3.1s visible)
+  traffic light #210 — 01:02 to 01:05 (3.0s visible)
+  truck #211 — 01:02 to 01:02 (0.0s visible)
+
+=== Agent Analysis ===
+
+ALERT: LOW — Unusual vehicle (truck #4) spotted for 0.0s at 00:01
+ALERT: LOW — Unusual vehicle (truck #7) spotted for 0.1s at 00:02
+ALERT: LOW — Unusual object (cup #54) spotted for 0.5s at 00:15
+ALERT: LOW — Unusual object (bowl #55) spotted for 1.7s at 00:15
+ALERT: LOW — Unusual object (tv #57) spotted for 1.7s at 00:15
+ALERT: LOW — Unusual object (clock #82) spotted for 0.0s at 00:19
+ALERT: LOW — Unusual object (clock #90) spotted for 0.0s at 00:21
+ALERT: LOW — Unusual object (clock #110) spotted for 0.2s at 00:27
+ALERT: LOW — Unusual object (clock #116) spotted for 0.1s at 00:27
+ALERT: LOW — Unusual object (clock #117) spotted for 0.5s at 00:27
+ALERT: LOW — Unusual object (bicycle #174) spotted for 0.0s at 00:49
+ALERT: LOW — Unusual object (laptop #202) spotted for 0.0s at 00:57
+ALERT: LOW — Unusual object (truck #211) spotted for 0.0s at 01:02
+
+ALERT: MEDIUM — Person #101 spotted for 6.8s at 00:26
+ALERT: MEDIUM — Chair #107 spotted for 6.6s at 00:26
+
+ALERT: HIGH — Extended loitering by person #101 for 6.8s at 00:26
+ALERT: HIGH — Extended loitering by chair #107 for 6.6s at 00:26
+
+Video summary: A surveillance drone captured various objects and vehicles over an 8-minute period, including unusual objects and extended loitering by a person and a chair.
+
+--- VIDEO SUMMARY ---
+Multiple vehicles, including cars and a truck, were present on the scene, with a peak of 116 objects active between 01:10 and 01:20, while a person remained stationary on-screen for the longest duration, from 07:12 to 07:39.

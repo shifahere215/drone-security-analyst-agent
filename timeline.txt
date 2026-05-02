@@ -1,0 +1,935 @@
+video: sample.mp4
+duration: 08:02  (483.0s)
+total tracks: 559
+
+=== summary by class ===
+  person                276 appearances
+  car                   168 appearances
+  truck                  37 appearances
+  cell phone             15 appearances
+  chair                   7 appearances
+  clock                   6 appearances
+  bicycle                 6 appearances
+  bus                     6 appearances
+  boat                    5 appearances
+  elephant                3 appearances
+  fire hydrant            3 appearances
+  bowl                    2 appearances
+  motorcycle              2 appearances
+  bird                    2 appearances
+  umbrella                2 appearances
+  tie                     2 appearances
+  cup                     1 appearances
+  tv                      1 appearances
+  microwave               1 appearances
+  cow                     1 appearances
+  cake                    1 appearances
+  laptop                  1 appearances
+  bottle                  1 appearances
+  traffic light           1 appearances
+  suitcase                1 appearances
+  sports ball             1 appearances
+  broccoli                1 appearances
+  surfboard               1 appearances
+  baseball glove          1 appearances
+  backpack                1 appearances
+  train                   1 appearances
+  dog                     1 appearances
+  bench                   1 appearances
+
+=== timeline (per-second snapshot, only when scene changes) ===
+time   objects present
+-----  ----------------
+00:00  3x car
+00:01  3x car, truck
+00:02  4x car, truck
+00:03  car, cell phone
+00:04  4x car
+00:07  5x car
+00:08  2x car
+00:12  5x car
+00:13  2x car
+00:14  2x car, truck
+00:15  2x car, truck, cup, bowl, tv
+00:16  truck, bowl, tv, cell phone, microwave
+00:17  bowl, tv, person
+00:18  person, car
+00:19  2x clock, 2x chair, person, car
+00:20  2x chair, person, car, cell phone
+00:21  3x car, person, chair, cell phone, clock
+00:22  2x car, cell phone
+00:25  2x car, cell phone, boat
+00:26  car, person, chair
+00:27  2x clock, 2x cell phone, person, chair
+00:28  2x cell phone, person, chair, clock
+00:29  person, chair, cell phone
+00:32  person, chair
+00:35  car, cow
+00:36  2x car, cow, person
+00:37  car, person
+00:38  car
+00:43  cake
+00:46  car
+00:47  2x car, person
+00:49  bicycle, person, truck
+00:51  person, car
+00:52  person, car, chair
+00:53  person, car
+00:57  person, car, laptop
+00:58  person, car
+00:59  car
+01:00  2x car, bottle
+01:02  3x car, bottle, person, traffic light, truck
+01:03  2x person, car, traffic light
+01:08  truck
+01:09  9x person, truck, car
+01:10  11x person
+01:11  11x person, bicycle
+01:12  9x person, bicycle
+01:13  11x person, bicycle, car
+01:14  15x person, 3x bicycle, 2x car
+01:15  15x person, 2x car, bicycle
+01:16  4x person
+01:17  7x person, car, bicycle
+01:18  9x person, 3x car, bicycle, suitcase
+01:19  2x car, 2x person, motorcycle
+01:20  2x car, person, motorcycle
+01:21  car
+01:23  4x car
+01:24  3x car
+01:25  4x car
+01:28  car
+01:30  person
+01:32  8x person, 2x car
+01:33  9x person, 2x car
+01:34  11x person, 2x car
+01:35  7x person, 2x car
+01:36  5x person, car
+01:37  person, car
+01:43  car
+01:45  car, person
+01:46  person
+01:47  person, car
+01:48  car
+01:52  3x car
+01:53  3x car, truck
+01:54  2x car, truck
+01:55  car, person
+01:56  3x car, person, truck
+01:57  truck
+02:00  truck, car
+02:01  2x car, person
+02:05  car
+02:08  2x car, person
+02:09  person, car
+02:11  2x car, person
+02:12  2x car
+02:14  car
+02:15  car, motorcycle
+02:16  bowl, person
+02:17  2x car, bowl
+02:18  2x car
+02:19  car
+02:24  car, truck
+02:25  car
+02:26  person
+02:29  2x car
+02:30  2x car, person
+02:31  person, car
+02:34  2x car, person
+02:35  car
+02:37  2x car
+02:38  3x car
+02:39  car
+02:40  car, person
+02:42  person
+02:46  person, car
+02:47  2x car, person
+02:48  car, truck
+02:49  car
+02:50  2x car
+02:52  car
+02:53  car, truck
+02:57  2x cell phone, truck, car
+02:58  3x cell phone, 2x car
+02:59  3x car
+03:00  4x car
+03:01  4x car, person, cell phone
+03:03  4x car
+03:04  3x car
+03:05  2x car
+03:09  2x car, person, truck
+03:10  2x truck, car, person
+03:11  3x truck, car, person
+03:12  3x car, person, truck
+03:13  car, person, truck
+03:14  3x person, 2x bus, car
+03:15  3x person, 2x bus
+03:16  person
+03:17  2x person, truck
+03:18  3x person, truck, car
+03:19  4x person, 2x car, truck
+03:20  4x car, 2x person
+03:21  3x car, 2x person
+03:22  car, sports ball
+03:23  3x car, 2x person
+03:24  5x car, 3x person
+03:25  person, car
+03:26  bird
+03:29  boat, person
+03:30  2x boat, 2x person
+03:31  5x car, 4x person, boat
+03:32  5x car, 2x person
+03:34  car
+03:35  car, broccoli
+03:36  3x car
+03:37  2x car
+03:39  4x car, truck
+03:40  2x car, truck
+03:41  3x car
+03:42  car, cell phone
+03:43  4x person, 2x car, cell phone
+03:44  3x person, 2x car
+03:45  4x person, 2x car, chair
+03:46  3x person, 2x car
+03:47  2x car, person
+03:48  3x car, 2x person
+03:49  6x person, 4x car
+03:50  5x person, 3x car
+03:52  5x person, 2x car
+03:53  car
+03:54  2x person, car
+03:55  2x person
+03:56  person
+03:57  7x person
+03:58  6x person
+04:00  7x person, car
+04:01  2x person, car
+04:04  2x person, 2x car
+04:05  person, car
+04:07  person
+04:08  boat
+04:10  boat, person
+04:11  2x person, boat
+04:12  2x person, boat, car
+04:13  2x person, 2x car, boat
+04:14  5x person, boat
+04:15  2x person
+04:20  3x person, car
+04:21  7x person, car, surfboard
+04:22  6x person, car, surfboard
+04:24  2x person
+04:26  4x person
+04:27  person
+04:29  2x person, car
+04:31  7x person, 2x car
+04:32  9x person, 2x car
+04:33  4x person, car
+04:34  7x person
+04:35  6x person, car
+04:36  8x person, car
+04:37  6x person, car
+04:38  person
+04:39  2x person, clock
+04:40  person, clock
+04:41  person
+04:42  2x person, car
+04:43  person, car
+04:44  6x person, car
+04:45  8x person, truck
+04:46  9x person, truck
+04:47  2x person
+04:48  person
+04:49  person, car
+04:50  4x person, car
+04:51  5x person, car
+04:52  9x person, 2x car
+04:53  7x person, 2x car
+04:55  3x person, 2x car, elephant
+04:56  3x car, 2x person
+04:57  car
+04:58  6x person, car
+05:01  3x person, car, elephant
+05:02  2x person
+05:03  5x person
+05:04  4x person
+05:05  3x person
+05:06  bird
+05:08  4x person, car
+05:09  6x person, car
+05:10  7x person, car
+05:11  11x person, 2x car
+05:12  6x person, 2x car
+05:13  6x person, 2x car, cell phone, umbrella
+05:15  2x person
+05:16  3x person
+05:17  2x person
+05:18  2x person, 2x truck, tie
+05:19  3x truck, 2x tie, person
+05:20  3x truck, 2x person
+05:21  person, fire hydrant
+05:23  person, baseball glove
+05:24  2x person
+05:27  5x person, 2x car, truck
+05:28  5x person, car, truck
+05:29  6x person, car, truck, backpack
+05:30  4x person, car, truck, backpack
+05:31  person, truck, backpack, car
+05:32  2x person, truck, backpack, car, train
+05:33  3x person, truck, backpack, car, train
+05:34  2x person, truck, backpack, car, train, boat
+05:35  person, boat
+05:36  4x person, boat, elephant
+05:37  5x person, boat, elephant
+05:38  3x person, boat, elephant
+05:39  2x person, boat, elephant
+05:40  boat, elephant, person
+05:42  2x car, boat, elephant, person
+05:43  3x car, boat
+05:45  2x car, boat
+05:46  5x person, 2x car, boat, truck
+05:47  5x person
+05:48  5x person, fire hydrant
+05:49  fire hydrant, person
+05:51  4x person, fire hydrant, car
+05:52  7x person, fire hydrant, car
+05:53  9x person, fire hydrant
+05:54  7x person, 4x car
+05:55  2x car
+05:56  4x car
+05:58  car
+06:00  2x car
+06:01  2x person, car
+06:02  2x car, person
+06:03  2x car
+06:04  car, chair
+06:05  3x car, chair
+06:06  3x car
+06:10  2x car
+06:11  car
+06:15  2x car
+06:16  car
+06:18  2x car, person
+06:19  car
+06:22  2x car, truck
+06:23  3x car
+06:24  car, truck, dog, person
+06:25  car, person
+06:26  car
+06:28  car, person
+06:29  3x car, person
+06:30  2x car
+06:33  2x person, 2x cell phone, car
+06:34  3x person, car
+06:35  person
+06:36  person, car
+06:37  3x person, 2x car
+06:38  2x person, car
+06:39  2x car, person
+06:40  car, person
+06:41  2x truck, car, person
+06:42  3x truck, car, person
+06:43  3x car, person, truck
+06:44  2x car
+06:46  2x car, person
+06:48  4x car, 3x person, chair
+06:49  2x car, 2x person, umbrella
+06:50  3x person, 2x car, umbrella
+06:51  3x car, 3x person
+06:52  2x car
+06:56  2x car, 2x bus
+06:57  bus
+06:58  bus, car
+07:02  2x car, bus
+07:03  car
+07:04  3x car
+07:05  2x car
+07:06  2x car, truck
+07:07  car
+07:10  car, cell phone
+07:11  2x car, truck
+07:12  2x car, 2x person, truck
+07:13  2x car, 2x truck, 2x person
+07:14  3x car, 2x person, truck
+07:15  2x car, person, bus
+07:17  2x car, person, truck
+07:19  2x car, person
+07:20  3x car, person, truck
+07:21  2x car, person, truck
+07:22  2x car, person, bus
+07:23  2x car, person
+07:24  car, person
+07:28  person
+07:35  2x person, car
+07:37  3x person, 2x car
+07:38  2x person, car
+07:40  car
+07:41  car, bench
+07:42  bench
+07:43  bench, person, car
+07:46  bench, car
+07:48  2x car, person
+07:50  3x car, 3x person
+07:51  2x person, car
+07:52  car
+
+=== individual tracks (chronological) ===
+00:00 - 00:02  car              #id=1
+00:00 - 00:12  car              #id=2
+00:00 - 00:02  car              #id=3
+00:01 - 00:01  truck            #id=4
+00:02 - 00:02  car              #id=6
+00:02 - 00:02  truck            #id=7
+00:03 - 00:03  cell phone       #id=9
+00:04 - 00:07  car              #id=15
+00:04 - 00:07  car              #id=16
+00:04 - 00:07  car              #id=17
+00:07 - 00:12  car              #id=28
+00:12 - 00:15  car              #id=40
+00:12 - 00:15  car              #id=41
+00:12 - 00:12  car              #id=42
+00:14 - 00:16  truck            #id=47
+00:15 - 00:15  cup              #id=54
+00:15 - 00:17  bowl             #id=55
+00:15 - 00:17  tv               #id=57
+00:16 - 00:16  cell phone       #id=60
+00:16 - 00:16  microwave        #id=64
+00:17 - 00:21  person           #id=65
+00:18 - 00:21  car              #id=66
+00:19 - 00:19  clock            #id=75
+00:19 - 00:21  chair            #id=79
+00:19 - 00:20  chair            #id=80
+00:19 - 00:19  clock            #id=82
+00:20 - 00:25  cell phone       #id=83
+00:21 - 00:21  clock            #id=90
+00:21 - 00:25  car              #id=91
+00:21 - 00:26  car              #id=92
+00:25 - 00:25  boat             #id=97
+00:26 - 00:33  person           #id=101
+00:26 - 00:33  chair            #id=107
+00:27 - 00:27  clock            #id=110
+00:27 - 00:31  cell phone       #id=114
+00:27 - 00:28  clock            #id=116
+00:27 - 00:28  cell phone       #id=117
+00:35 - 00:36  car              #id=141
+00:35 - 00:36  cow              #id=142
+00:36 - 00:39  car              #id=147
+00:36 - 00:37  person           #id=148
+00:43 - 00:45  cake             #id=165
+00:46 - 00:48  car              #id=166
+00:47 - 00:48  car              #id=171
+00:47 - 00:48  person           #id=172
+00:49 - 00:49  bicycle          #id=174
+00:49 - 00:49  person           #id=175
+00:49 - 00:49  truck            #id=179
+00:51 - 00:53  person           #id=186
+00:51 - 00:53  car              #id=187
+00:52 - 00:52  chair            #id=191
+00:57 - 00:58  person           #id=200
+00:57 - 01:02  car              #id=201
+00:57 - 00:57  laptop           #id=202
+01:00 - 01:02  car              #id=205
+01:00 - 01:02  bottle           #id=206
+01:02 - 01:05  person           #id=208
+01:02 - 01:05  car              #id=209
+01:02 - 01:05  traffic light    #id=210
+01:02 - 01:02  truck            #id=211
+01:03 - 01:05  person           #id=218
+01:08 - 01:09  truck            #id=227
+01:09 - 01:09  person           #id=230
+01:09 - 01:11  person           #id=232
+01:09 - 01:09  person           #id=233
+01:09 - 01:11  person           #id=235
+01:09 - 01:09  person           #id=236
+01:09 - 01:11  person           #id=238
+01:09 - 01:11  person           #id=244
+01:09 - 01:11  person           #id=246
+01:09 - 01:09  car              #id=250
+01:09 - 01:11  person           #id=254
+01:10 - 01:13  person           #id=264
+01:10 - 01:13  person           #id=270
+01:10 - 01:11  person           #id=276
+01:10 - 01:11  person           #id=277
+01:10 - 01:11  person           #id=279
+01:11 - 01:11  bicycle          #id=305
+01:12 - 01:12  person           #id=308
+01:12 - 01:12  person           #id=319
+01:12 - 01:15  person           #id=325
+01:12 - 01:14  person           #id=326
+01:12 - 01:15  person           #id=327
+01:12 - 01:12  person           #id=342
+01:12 - 01:14  bicycle          #id=360
+01:12 - 01:14  person           #id=365
+01:13 - 01:16  person           #id=370
+01:13 - 01:14  person           #id=391
+01:13 - 01:15  car              #id=399
+01:13 - 01:14  person           #id=400
+01:13 - 01:14  person           #id=411
+01:13 - 01:15  person           #id=418
+01:14 - 01:15  person           #id=426
+01:14 - 01:15  person           #id=430
+01:14 - 01:14  bicycle          #id=440
+01:14 - 01:15  person           #id=444
+01:14 - 01:14  person           #id=446
+01:14 - 01:15  bicycle          #id=465
+01:14 - 01:15  car              #id=473
+01:14 - 01:15  person           #id=478
+01:14 - 01:15  person           #id=481
+01:15 - 01:15  person           #id=488
+01:15 - 01:15  person           #id=500
+01:15 - 01:15  person           #id=510
+01:15 - 01:15  person           #id=514
+01:15 - 01:15  person           #id=523
+01:15 - 01:16  person           #id=531
+01:16 - 01:17  person           #id=540
+01:16 - 01:17  person           #id=541
+01:17 - 01:17  person           #id=546
+01:17 - 01:18  car              #id=549
+01:17 - 01:17  person           #id=551
+01:17 - 01:18  person           #id=560
+01:17 - 01:17  person           #id=561
+01:17 - 01:18  person           #id=562
+01:17 - 01:18  bicycle          #id=565
+01:18 - 01:18  person           #id=571
+01:18 - 01:18  suitcase         #id=575
+01:18 - 01:18  person           #id=577
+01:18 - 01:18  person           #id=578
+01:18 - 01:18  person           #id=583
+01:18 - 01:18  person           #id=592
+01:18 - 01:18  person           #id=597
+01:18 - 01:20  car              #id=604
+01:18 - 01:20  car              #id=605
+01:18 - 01:19  person           #id=607
+01:19 - 01:20  person           #id=609
+01:19 - 01:20  motorcycle       #id=614
+01:21 - 01:21  car              #id=642
+01:23 - 01:25  car              #id=644
+01:23 - 01:25  car              #id=645
+01:23 - 01:25  car              #id=646
+01:23 - 01:23  car              #id=647
+01:25 - 01:25  car              #id=659
+01:28 - 01:29  car              #id=661
+01:30 - 01:32  person           #id=664
+01:32 - 01:34  person           #id=665
+01:32 - 01:33  person           #id=666
+01:32 - 01:35  person           #id=667
+01:32 - 01:35  car              #id=668
+01:32 - 01:35  car              #id=669
+01:32 - 01:34  person           #id=670
+01:32 - 01:34  person           #id=671
+01:32 - 01:34  person           #id=672
+01:32 - 01:33  person           #id=673
+01:33 - 01:40  person           #id=678
+01:33 - 01:34  person           #id=692
+01:34 - 01:34  person           #id=695
+01:34 - 01:34  person           #id=698
+01:34 - 01:34  person           #id=702
+01:34 - 01:35  person           #id=709
+01:35 - 01:36  person           #id=713
+01:35 - 01:36  person           #id=714
+01:35 - 01:36  person           #id=715
+01:35 - 01:36  person           #id=717
+01:36 - 01:38  car              #id=720
+01:39 - 01:40  car              #id=728
+01:43 - 01:45  car              #id=730
+01:45 - 01:47  person           #id=736
+01:47 - 01:51  car              #id=740
+01:52 - 01:56  car              #id=743
+01:52 - 01:54  car              #id=744
+01:52 - 01:53  car              #id=745
+01:53 - 01:54  truck            #id=747
+01:55 - 01:56  person           #id=750
+01:56 - 01:56  car              #id=751
+01:56 - 01:56  car              #id=752
+01:56 - 02:00  truck            #id=753
+02:00 - 02:08  car              #id=754
+02:01 - 02:04  person           #id=755
+02:01 - 02:04  car              #id=756
+02:08 - 02:11  person           #id=761
+02:08 - 02:15  car              #id=762
+02:11 - 02:13  car              #id=773
+02:15 - 02:15  motorcycle       #id=782
+02:16 - 02:17  bowl             #id=783
+02:16 - 02:16  person           #id=785
+02:17 - 02:18  car              #id=790
+02:17 - 02:19  car              #id=791
+02:20 - 02:25  car              #id=797
+02:24 - 02:24  truck            #id=807
+02:26 - 02:28  person           #id=813
+02:29 - 02:30  car              #id=815
+02:29 - 02:30  car              #id=816
+02:30 - 02:34  person           #id=817
+02:31 - 02:34  car              #id=821
+02:34 - 02:38  car              #id=827
+02:37 - 02:38  car              #id=828
+02:38 - 02:40  car              #id=829
+02:40 - 02:45  person           #id=830
+02:41 - 02:41  car              #id=833
+02:46 - 02:47  person           #id=837
+02:46 - 02:47  car              #id=838
+02:47 - 02:51  car              #id=844
+02:48 - 02:48  truck            #id=846
+02:50 - 02:51  car              #id=849
+02:52 - 02:53  car              #id=855
+02:53 - 02:57  truck            #id=860
+02:54 - 03:02  car              #id=864
+02:57 - 02:58  cell phone       #id=868
+02:57 - 02:58  cell phone       #id=869
+02:58 - 02:58  car              #id=876
+02:58 - 02:58  cell phone       #id=877
+02:59 - 03:00  car              #id=879
+02:59 - 03:04  car              #id=880
+03:00 - 03:03  car              #id=881
+03:01 - 03:02  person           #id=882
+03:01 - 03:08  car              #id=883
+03:01 - 03:02  cell phone       #id=884
+03:03 - 03:13  car              #id=886
+03:09 - 03:18  person           #id=894
+03:09 - 03:13  truck            #id=895
+03:09 - 03:09  car              #id=896
+03:10 - 03:11  truck            #id=898
+03:11 - 03:11  truck            #id=899
+03:12 - 03:12  car              #id=900
+03:12 - 03:12  car              #id=901
+03:14 - 03:14  car              #id=902
+03:14 - 03:15  bus              #id=903
+03:14 - 03:15  person           #id=904
+03:14 - 03:15  person           #id=905
+03:14 - 03:15  bus              #id=906
+03:17 - 03:18  person           #id=907
+03:17 - 03:18  truck            #id=908
+03:18 - 03:18  car              #id=909
+03:18 - 03:18  person           #id=910
+03:19 - 03:19  person           #id=914
+03:19 - 03:19  truck            #id=916
+03:19 - 03:19  person           #id=919
+03:19 - 03:21  person           #id=924
+03:19 - 03:21  car              #id=926
+03:19 - 03:24  car              #id=929
+03:19 - 03:21  person           #id=930
+03:20 - 03:21  car              #id=932
+03:20 - 03:20  car              #id=936
+03:22 - 03:22  sports ball      #id=937
+03:23 - 03:24  person           #id=938
+03:23 - 03:24  person           #id=939
+03:23 - 03:24  car              #id=940
+03:23 - 03:24  car              #id=949
+03:24 - 03:24  car              #id=954
+03:24 - 03:25  person           #id=955
+03:24 - 03:25  car              #id=956
+03:26 - 03:26  bird             #id=965
+03:29 - 03:31  boat             #id=968
+03:29 - 03:31  person           #id=969
+03:30 - 03:31  person           #id=974
+03:30 - 03:30  boat             #id=978
+03:31 - 03:33  person           #id=983
+03:31 - 03:33  person           #id=984
+03:31 - 03:33  car              #id=985
+03:31 - 03:33  car              #id=986
+03:31 - 03:36  car              #id=987
+03:31 - 03:33  car              #id=988
+03:31 - 03:33  car              #id=989
+03:35 - 03:35  broccoli         #id=992
+03:36 - 03:39  car              #id=993
+03:36 - 03:39  car              #id=994
+03:39 - 03:52  car              #id=995
+03:39 - 03:41  car              #id=996
+03:39 - 03:39  truck            #id=997
+03:40 - 03:40  truck            #id=998
+03:41 - 03:41  car              #id=1002
+03:42 - 03:42  cell phone       #id=1006
+03:43 - 03:43  cell phone       #id=1010
+03:43 - 03:51  person           #id=1011
+03:43 - 03:45  person           #id=1012
+03:43 - 03:44  person           #id=1013
+03:43 - 03:43  person           #id=1014
+03:43 - 03:46  car              #id=1015
+03:45 - 03:45  chair            #id=1024
+03:45 - 03:46  person           #id=1027
+03:45 - 03:46  person           #id=1028
+03:47 - 03:51  car              #id=1032
+03:48 - 03:54  car              #id=1040
+03:48 - 03:51  person           #id=1044
+03:49 - 03:49  car              #id=1045
+03:49 - 03:49  person           #id=1047
+03:49 - 03:52  person           #id=1048
+03:49 - 03:52  person           #id=1049
+03:49 - 03:52  person           #id=1050
+03:52 - 03:52  person           #id=1065
+03:52 - 03:52  person           #id=1067
+03:54 - 03:57  person           #id=1069
+03:54 - 03:55  person           #id=1070
+03:57 - 04:00  person           #id=1074
+03:57 - 04:00  person           #id=1075
+03:57 - 04:04  person           #id=1076
+03:57 - 04:00  person           #id=1077
+03:57 - 04:00  person           #id=1078
+03:57 - 04:00  person           #id=1079
+04:00 - 04:00  car              #id=1081
+04:00 - 04:07  person           #id=1082
+04:01 - 04:04  car              #id=1084
+04:04 - 04:06  car              #id=1088
+04:08 - 04:14  boat             #id=1089
+04:10 - 04:14  person           #id=1108
+04:11 - 04:14  person           #id=1109
+04:12 - 04:13  car              #id=1114
+04:13 - 04:13  car              #id=1115
+04:14 - 04:14  person           #id=1122
+04:14 - 04:20  person           #id=1123
+04:14 - 04:20  person           #id=1124
+04:20 - 04:32  person           #id=1125
+04:20 - 04:23  car              #id=1127
+04:21 - 04:23  person           #id=1128
+04:21 - 04:23  person           #id=1129
+04:21 - 04:23  person           #id=1130
+04:21 - 04:21  person           #id=1131
+04:21 - 04:23  person           #id=1132
+04:21 - 04:23  surfboard        #id=1133
+04:21 - 04:23  person           #id=1136
+04:24 - 04:26  person           #id=1145
+04:26 - 04:26  person           #id=1149
+04:26 - 04:26  person           #id=1150
+04:29 - 04:32  person           #id=1155
+04:29 - 04:33  car              #id=1156
+04:31 - 04:32  person           #id=1157
+04:31 - 04:32  person           #id=1158
+04:31 - 04:32  person           #id=1159
+04:31 - 04:32  person           #id=1160
+04:31 - 04:31  person           #id=1161
+04:31 - 04:31  car              #id=1167
+04:32 - 04:32  car              #id=1171
+04:32 - 04:33  person           #id=1180
+04:32 - 04:35  person           #id=1181
+04:32 - 04:33  person           #id=1182
+04:33 - 04:33  person           #id=1187
+04:34 - 04:35  person           #id=1188
+04:34 - 04:35  person           #id=1189
+04:34 - 04:35  person           #id=1191
+04:34 - 04:34  person           #id=1192
+04:34 - 04:35  person           #id=1194
+04:34 - 04:35  person           #id=1197
+04:35 - 04:35  car              #id=1200
+04:36 - 04:36  person           #id=1202
+04:36 - 04:42  person           #id=1203
+04:36 - 04:37  person           #id=1204
+04:36 - 04:37  person           #id=1205
+04:36 - 04:37  person           #id=1206
+04:36 - 04:37  car              #id=1208
+04:36 - 04:36  person           #id=1210
+04:36 - 04:36  person           #id=1215
+04:36 - 04:37  person           #id=1216
+04:37 - 04:37  person           #id=1223
+04:39 - 04:39  person           #id=1236
+04:39 - 04:40  clock            #id=1238
+04:42 - 04:46  person           #id=1239
+04:42 - 04:44  car              #id=1240
+04:44 - 04:46  person           #id=1242
+04:44 - 04:46  person           #id=1243
+04:44 - 04:46  person           #id=1244
+04:44 - 04:46  person           #id=1245
+04:44 - 04:46  person           #id=1246
+04:45 - 04:45  person           #id=1252
+04:45 - 04:46  person           #id=1254
+04:45 - 04:46  truck            #id=1255
+04:46 - 04:47  person           #id=1257
+04:46 - 04:52  person           #id=1258
+04:49 - 04:56  car              #id=1273
+04:50 - 04:56  person           #id=1274
+04:50 - 04:52  person           #id=1275
+04:50 - 04:52  person           #id=1276
+04:51 - 04:52  person           #id=1281
+04:52 - 04:54  car              #id=1285
+04:52 - 04:54  person           #id=1286
+04:52 - 04:54  person           #id=1287
+04:52 - 04:54  person           #id=1288
+04:52 - 04:54  person           #id=1289
+04:53 - 04:54  person           #id=1290
+04:53 - 04:54  person           #id=1294
+04:55 - 04:55  person           #id=1300
+04:55 - 04:55  person           #id=1301
+04:55 - 04:55  elephant         #id=1303
+04:55 - 04:56  car              #id=1304
+04:56 - 04:56  person           #id=1313
+04:56 - 04:57  car              #id=1325
+04:58 - 05:01  car              #id=1333
+04:58 - 05:00  person           #id=1334
+04:58 - 04:59  person           #id=1335
+04:58 - 05:00  person           #id=1336
+04:58 - 04:59  person           #id=1337
+04:58 - 05:00  person           #id=1338
+04:58 - 05:00  person           #id=1344
+05:00 - 05:01  person           #id=1351
+05:00 - 05:01  person           #id=1352
+05:01 - 05:01  elephant         #id=1360
+05:01 - 05:01  person           #id=1362
+05:02 - 05:03  person           #id=1364
+05:02 - 05:05  person           #id=1368
+05:03 - 05:05  person           #id=1371
+05:03 - 05:05  person           #id=1372
+05:03 - 05:04  person           #id=1373
+05:06 - 05:06  bird             #id=1379
+05:08 - 05:11  person           #id=1383
+05:08 - 05:14  car              #id=1384
+05:08 - 05:11  person           #id=1385
+05:08 - 05:11  person           #id=1386
+05:08 - 05:18  person           #id=1387
+05:09 - 05:11  person           #id=1391
+05:09 - 05:11  person           #id=1392
+05:10 - 05:10  person           #id=1396
+05:11 - 05:14  person           #id=1397
+05:11 - 05:14  person           #id=1398
+05:11 - 05:14  person           #id=1399
+05:11 - 05:13  person           #id=1400
+05:11 - 05:14  car              #id=1401
+05:11 - 05:14  person           #id=1402
+05:13 - 05:14  cell phone       #id=1410
+05:13 - 05:14  umbrella         #id=1414
+05:14 - 05:16  person           #id=1418
+05:16 - 05:17  person           #id=1422
+05:18 - 05:20  person           #id=1426
+05:18 - 05:20  truck            #id=1427
+05:18 - 05:20  truck            #id=1428
+05:18 - 05:19  tie              #id=1436
+05:19 - 05:19  tie              #id=1442
+05:19 - 05:19  truck            #id=1449
+05:20 - 05:20  truck            #id=1458
+05:20 - 05:21  person           #id=1459
+05:21 - 05:22  fire hydrant     #id=1467
+05:22 - 05:24  person           #id=1469
+05:23 - 05:23  baseball glove   #id=1472
+05:24 - 05:27  person           #id=1474
+05:25 - 05:30  person           #id=1478
+05:27 - 05:30  person           #id=1489
+05:27 - 05:29  person           #id=1490
+05:27 - 05:34  person           #id=1491
+05:27 - 05:30  car              #id=1492
+05:27 - 05:34  truck            #id=1494
+05:27 - 05:27  car              #id=1495
+05:28 - 05:30  person           #id=1496
+05:29 - 05:34  backpack         #id=1505
+05:29 - 05:29  person           #id=1513
+05:31 - 05:34  car              #id=1516
+05:32 - 05:37  person           #id=1517
+05:32 - 05:34  train            #id=1520
+05:33 - 05:33  person           #id=1523
+05:34 - 05:46  boat             #id=1528
+05:36 - 05:37  person           #id=1533
+05:36 - 05:39  person           #id=1534
+05:36 - 05:38  person           #id=1535
+05:36 - 05:42  elephant         #id=1536
+05:37 - 05:42  person           #id=1542
+05:42 - 05:44  car              #id=1571
+05:42 - 05:46  car              #id=1572
+05:43 - 05:46  car              #id=1575
+05:46 - 05:46  truck            #id=1582
+05:46 - 05:48  person           #id=1583
+05:46 - 05:48  person           #id=1584
+05:46 - 05:48  person           #id=1585
+05:46 - 05:48  person           #id=1586
+05:46 - 05:48  person           #id=1587
+05:48 - 05:49  fire hydrant     #id=1591
+05:49 - 05:54  person           #id=1594
+05:50 - 05:53  fire hydrant     #id=1596
+05:51 - 05:53  person           #id=1597
+05:51 - 05:52  person           #id=1598
+05:51 - 05:52  car              #id=1599
+05:51 - 05:52  person           #id=1600
+05:52 - 05:53  person           #id=1601
+05:52 - 05:53  person           #id=1602
+05:52 - 05:54  person           #id=1603
+05:53 - 05:54  person           #id=1608
+05:53 - 05:53  person           #id=1609
+05:53 - 05:54  person           #id=1610
+05:53 - 05:54  person           #id=1611
+05:54 - 05:54  person           #id=1617
+05:54 - 05:54  car              #id=1619
+05:54 - 05:54  person           #id=1620
+05:54 - 05:57  car              #id=1625
+05:54 - 05:54  car              #id=1626
+05:54 - 05:57  car              #id=1627
+05:56 - 05:57  car              #id=1629
+05:56 - 05:56  car              #id=1630
+05:57 - 06:00  car              #id=1632
+06:00 - 06:10  car              #id=1640
+06:01 - 06:01  person           #id=1644
+06:01 - 06:02  person           #id=1647
+06:02 - 06:03  car              #id=1651
+06:04 - 06:05  chair            #id=1655
+06:05 - 06:08  car              #id=1657
+06:05 - 06:13  car              #id=1658
+06:09 - 06:09  car              #id=1659
+06:14 - 06:15  car              #id=1662
+06:15 - 06:18  car              #id=1664
+06:18 - 06:18  person           #id=1671
+06:18 - 06:21  car              #id=1673
+06:22 - 06:29  car              #id=1685
+06:22 - 06:22  truck            #id=1686
+06:22 - 06:23  car              #id=1687
+06:23 - 06:23  car              #id=1688
+06:24 - 06:24  truck            #id=1689
+06:24 - 06:24  dog              #id=1690
+06:24 - 06:25  person           #id=1694
+06:28 - 06:29  person           #id=1698
+06:29 - 06:32  car              #id=1699
+06:29 - 06:32  car              #id=1700
+06:33 - 06:34  person           #id=1717
+06:33 - 06:34  car              #id=1718
+06:33 - 06:33  cell phone       #id=1719
+06:33 - 06:34  person           #id=1721
+06:33 - 06:33  cell phone       #id=1723
+06:34 - 06:37  person           #id=1726
+06:36 - 06:37  car              #id=1727
+06:37 - 06:43  car              #id=1730
+06:37 - 06:38  person           #id=1731
+06:37 - 06:43  person           #id=1732
+06:39 - 06:39  car              #id=1735
+06:41 - 06:41  truck            #id=1738
+06:41 - 06:42  truck            #id=1739
+06:42 - 06:42  truck            #id=1741
+06:42 - 06:42  truck            #id=1743
+06:43 - 06:43  truck            #id=1745
+06:43 - 06:48  car              #id=1746
+06:43 - 06:45  car              #id=1747
+06:46 - 06:48  person           #id=1749
+06:46 - 06:48  car              #id=1750
+06:48 - 06:48  chair            #id=1751
+06:48 - 06:52  car              #id=1752
+06:48 - 06:51  person           #id=1753
+06:48 - 06:51  person           #id=1754
+06:48 - 06:51  car              #id=1755
+06:49 - 06:50  umbrella         #id=1764
+06:50 - 06:51  person           #id=1765
+06:51 - 06:56  car              #id=1768
+06:53 - 06:56  car              #id=1771
+06:56 - 07:02  bus              #id=1775
+06:56 - 06:56  bus              #id=1777
+06:58 - 06:58  car              #id=1781
+06:59 - 07:02  car              #id=1783
+07:02 - 07:04  car              #id=1784
+07:04 - 07:06  car              #id=1785
+07:04 - 07:23  car              #id=1786
+07:06 - 07:06  truck            #id=1788
+07:10 - 07:10  cell phone       #id=1796
+07:11 - 07:27  car              #id=1797
+07:11 - 07:13  truck            #id=1798
+07:12 - 07:14  person           #id=1801
+07:12 - 07:39  person           #id=1805
+07:13 - 07:14  truck            #id=1806
+07:14 - 07:14  car              #id=1807
+07:15 - 07:16  bus              #id=1811
+07:17 - 07:18  truck            #id=1816
+07:20 - 07:21  truck            #id=1818
+07:20 - 07:20  car              #id=1819
+07:22 - 07:22  bus              #id=1822
+07:35 - 07:37  person           #id=1828
+07:35 - 07:37  car              #id=1829
+07:37 - 07:39  person           #id=1834
+07:37 - 07:41  car              #id=1835
+07:41 - 07:47  bench            #id=1836
+07:43 - 07:45  person           #id=1839
+07:43 - 07:50  car              #id=1840
+07:48 - 07:50  person           #id=1843
+07:48 - 07:50  car              #id=1844
+07:50 - 07:51  person           #id=1845
+07:50 - 07:52  car              #id=1846
+07:50 - 07:51  person           #id=1847

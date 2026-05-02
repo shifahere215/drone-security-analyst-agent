@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drone Security Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #0a0c0f;
+    --bg2:      #111418;
+    --bg3:      #181c22;
+    --border:   #1f2530;
+    --border2:  #2a3340;
+    --text:     #c8d0dc;
+    --text2:    #6b7a8d;
+    --text3:    #3d4a58;
+    --accent:   #00d4ff;
+    --accent2:  #0099bb;
+    --green:    #00e676;
+    --amber:    #ffb300;
+    --red:      #ff4444;
+    --mono:     'IBM Plex Mono', monospace;
+    --sans:     'IBM Plex Sans', sans-serif;
+  }
+
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 14px; line-height: 1.5; }
+
+  .shell {
+    display: grid;
+    grid-template-rows: 52px 1fr;
+    grid-template-columns: 260px 1fr 340px;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .topbar {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg2);
+    gap: 16px;
+  }
+  .topbar-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .topbar-logo::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .topbar-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text2);
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+  }
+  .topbar-meta span { display: flex; align-items: center; gap: 5px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+  .dot.off { background: var(--text3); }
+
+  .sidebar {
+    border-right: 1px solid var(--border);
+    background: var(--bg2);
+    overflow-y: auto;
+    padding: 16px 0;
+  }
+  .sidebar-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    padding: 0 16px 6px;
+    text-transform: uppercase;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text2);
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-item:hover { color: var(--text); background: var(--bg3); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(0,212,255,0.05); }
+
+  .stat-block { padding: 12px 16px; }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-key { color: var(--text2); }
+  .stat-val { font-family: var(--mono); color: var(--text); font-size: 11px; }
+
+  .main {
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+  }
+  .panel-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text2);
+    text-transform: uppercase;
+  }
+  .panel-body { padding: 14px 16px; }
+
+  .alert-item {
+    display: flex;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    line-height: 1.4;
+    animation: fadeIn 0.3s ease;
+  }
+  .alert-item:last-child { border-bottom: none; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    align-self: flex-start;
+    margin-top: 1px;
+  }
+  .badge.HIGH   { background: rgba(255,68,68,0.15);  color: var(--red);   border: 1px solid rgba(255,68,68,0.3);  }
+  .badge.MEDIUM { background: rgba(255,179,0,0.12);  color: var(--amber); border: 1px solid rgba(255,179,0,0.3);  }
+  .badge.LOW    { background: rgba(0,230,118,0.08);  color: var(--green); border: 1px solid rgba(0,230,118,0.25); }
+
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+  }
+  .filter-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .filter-input:focus { border-color: var(--accent2); }
+  .filter-input::placeholder { color: var(--text3); }
+
+  .btn {
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 6px 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { border-color: var(--accent2); color: var(--accent); }
+
+  .track-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .track-table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    text-align: left;
+    padding: 6px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+    text-transform: uppercase;
+  }
+  .track-table td { padding: 7px 16px; border-bottom: 1px solid var(--border); color: var(--text); }
+  .track-table tr:last-child td { border-bottom: none; }
+  .track-table tr:hover td { background: var(--bg3); }
+  .track-table .mono { font-family: var(--mono); font-size: 11px; color: var(--text2); }
+  .cls-badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: rgba(0,212,255,0.08);
+    color: var(--accent);
+    border: 1px solid rgba(0,212,255,0.2);
+  }
+  .empty-state {
+    padding: 32px;
+    text-align: center;
+    color: var(--text3);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+
+  .bar-chart { display: flex; flex-direction: column; gap: 6px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+  .bar-label { width: 90px; color: var(--text2); font-size: 11px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+  .bar-track { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .bar-fill  { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.6s cubic-bezier(.4,0,.2,1); }
+  .bar-count { font-family: var(--mono); font-size: 11px; color: var(--text2); width: 28px; text-align: right; }
+
+  .chat-panel {
+    border-left: 1px solid var(--border);
+    background: var(--bg2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .chat-head {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg3);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--text2);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chat-messages::-webkit-scrollbar { width: 3px; }
+  .chat-messages::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .msg { display: flex; flex-direction: column; gap: 3px; animation: fadeIn 0.2s ease; }
+  .msg-role { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; color: var(--text3); text-transform: uppercase; }
+  .msg.user .msg-role { color: var(--accent2); }
+  .msg-body {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 9px 12px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .msg.agent .msg-body { border-color: rgba(0,212,255,0.15); background: rgba(0,212,255,0.04); }
+  .msg-body strong { color: var(--accent); font-weight: 500; }
+
+  .chat-input-row {
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+    background: var(--bg3);
+  }
+  .chat-input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--text);
+    outline: none;
+    resize: none;
+    height: 36px;
+    transition: border-color 0.15s, height 0.15s;
+  }
+  .chat-input:focus { border-color: var(--accent2); height: 70px; }
+  .send-btn {
+    background: var(--accent2);
+    border: none;
+    border-radius: 4px;
+    padding: 0 14px;
+    color: #000;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+    align-self: flex-end;
+    height: 36px;
+  }
+  .send-btn:hover { background: var(--accent); }
+  .send-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .quick-questions { padding: 0 12px 10px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .quick-btn {
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: 3px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .quick-btn:hover { border-color: var(--accent2); color: var(--accent); }
+
+  .summary-box {
+    border: 1px solid rgba(0,212,255,0.2);
+    background: rgba(0,212,255,0.04);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  .timeline-pre {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text2);
+    line-height: 1.7;
+    white-space: pre;
+    overflow-x: auto;
+    padding: 14px 16px;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--bg3) 25%, var(--border) 50%, var(--bg3) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+    border-radius: 3px;
+    height: 12px;
+    margin: 4px 0;
+  }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .page { display: none; flex-direction: column; gap: 16px; }
+  .page.active { display: flex; }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="topbar-logo">DRONE SECURITY AGENT</div>
+    <div class="topbar-meta" id="topbar-meta">
+      <span><span class="dot off" id="status-dot"></span><span id="status-text">connecting...</span></span>
+      <span id="meta-video">—</span>
+      <span id="meta-duration">—</span>
+      <span id="meta-tracks">—</span>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div style="margin-bottom:8px">
+      <div class="sidebar-label">Views</div>
+      <div class="nav-item active" onclick="setPage('dashboard',this)"><span>◈</span> Dashboard</div>
+      <div class="nav-item" onclick="setPage('tracks',this)"><span>⊞</span> Track Index</div>
+      <div class="nav-item" onclick="setPage('alerts',this)"><span>⚠</span> Alerts</div>
+      <div class="nav-item" onclick="setPage('timeline',this)"><span>≡</span> Timeline</div>
+    </div>
+    <div style="margin-top:16px">
+      <div class="sidebar-label">Stats</div>
+      <div class="stat-block" id="sidebar-stats">
+        <div class="skeleton" style="width:80%"></div>
+        <div class="skeleton" style="width:60%"></div>
+        <div class="skeleton" style="width:70%"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <div class="page active" id="page-dashboard">
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">Video Summary</span></div>
+        <div class="panel-body">
+          <div class="summary-box" id="summary-text">Loading...</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">Object Distribution</span></div>
+        <div class="panel-body">
+          <div class="bar-chart" id="bar-chart">
+            <div class="skeleton"></div><div class="skeleton" style="width:80%"></div><div class="skeleton" style="width:60%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">Recent Alerts</span></div>
+        <div class="panel-body" id="dashboard-alerts-body">
+          <div class="skeleton"></div><div class="skeleton" style="width:75%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-tracks">
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">Track Index</span></div>
+        <div class="filter-bar">
+          <input class="filter-input" id="class-filter" placeholder="filter by class (e.g. truck, person)..." oninput="filterTracks()">
+          <input class="filter-input" id="t0-filter" placeholder="from 00:00" style="width:90px" oninput="filterTracks()">
+          <input class="filter-input" id="t1-filter" placeholder="to 00:00" style="width:90px" oninput="filterTracks()">
+          <button class="btn" onclick="clearFilters()">clear</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="track-table">
+            <thead><tr><th>#id</th><th>class</th><th>start</th><th>end</th><th>duration</th><th>conf</th></tr></thead>
+            <tbody id="track-tbody"><tr><td colspan="6"><div class="empty-state">loading...</div></td></tr></tbody>
+          </table>
+        </div>
+        <div style="padding:10px 16px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;color:var(--text2)">
+          <span id="track-count-label">—</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-alerts">
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">All Alerts</span>
+          <span style="font-family:var(--mono);font-size:11px;color:var(--text2)" id="alert-count-label"></span>
+        </div>
+        <div class="panel-body" id="alerts-body">
+          <div class="skeleton"></div><div class="skeleton" style="width:75%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page" id="page-timeline">
+      <div class="panel">
+        <div class="panel-head"><span class="panel-title">Detection Timeline</span></div>
+        <div class="timeline-pre" id="timeline-content">loading...</div>
+      </div>
+    </div>
+
+  </main>
+
+  <aside class="chat-panel">
+    <div class="chat-head">
+      <span>Q&amp;A Agent</span>
+      <span id="chat-status" style="color:var(--green);font-size:10px;">● ready</span>
+    </div>
+    <div class="quick-questions">
+      <button class="quick-btn" onclick="sendQuick('what trucks appeared?')">trucks?</button>
+      <button class="quick-btn" onclick="sendQuick('show all persons')">persons</button>
+      <button class="quick-btn" onclick="sendQuick('give me an overview')">overview</button>
+      <button class="quick-btn" onclick="sendQuick('when was it busiest?')">peak time</button>
+      <button class="quick-btn" onclick="sendQuick('how many cars?')">car count</button>
+      <button class="quick-btn" onclick="sendQuick('what was visible longest?')">longest</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="msg agent">
+        <span class="msg-role">agent</span>
+        <div class="msg-body">Ready. Ask me anything about the video — object types, timings, counts, or activity patterns.</div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <textarea class="chat-input" id="chat-input" placeholder="ask about the video..." rows="1" onkeydown="handleKey(event)"></textarea>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()">send</button>
+    </div>
+  </aside>
+
+</div>
+<script>
+let allTracks = [], chatHistory = [];
+
+async function init() {
+  await Promise.all([loadStatus(), loadSummary(), loadAlerts(), loadTimeline(), loadTracks()]);
+}
+
+function setPage(name, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+async function loadStatus() {
+  try {
+    const d = await fetch('/api/status').then(r => r.json());
+    document.getElementById('status-dot').classList.toggle('off', !d.annotations);
+    document.getElementById('status-text').textContent = d.annotations ? 'live' : 'no data';
+    document.getElementById('meta-video').textContent = d.video || '—';
+    document.getElementById('meta-duration').textContent = d.duration_s ? fmtTime(d.duration_s) : '—';
+    document.getElementById('meta-tracks').textContent = d.track_count ? d.track_count + ' tracks' : '—';
+  } catch(e) { document.getElementById('status-text').textContent = 'offline'; }
+}
+
+async function loadSummary() {
+  try {
+    const [s, v] = await Promise.all([
+      fetch('/api/summary').then(r => r.json()),
+      fetch('/api/video_summary').then(r => r.json()),
+    ]);
+    document.getElementById('summary-text').textContent =
+      v.summary || 'Run summarize_video.py to generate a summary.';
+
+    const counts = s.class_counts || {};
+    const maxVal = Math.max(...Object.values(counts), 1);
+    document.getElementById('bar-chart').innerHTML = Object.entries(counts)
+      .sort((a,b) => b[1]-a[1]).slice(0,10)
+      .map(([cls,n]) => `<div class="bar-row">
+        <span class="bar-label">${cls}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${(n/maxVal*100).toFixed(1)}%"></div></div>
+        <span class="bar-count">${n}</span></div>`).join('');
+
+    document.getElementById('sidebar-stats').innerHTML = `
+      <div class="stat-row"><span class="stat-key">duration</span><span class="stat-val">${s.duration_fmt||'—'}</span></div>
+      <div class="stat-row"><span class="stat-key">tracks</span><span class="stat-val">${s.total_tracks}</span></div>
+      <div class="stat-row"><span class="stat-key">peak</span><span class="stat-val">${s.peak_window||'—'}</span></div>
+      <div class="stat-row"><span class="stat-key">classes</span><span class="stat-val">${Object.keys(counts).length}</span></div>`;
+  } catch(e) { console.error(e); }
+}
+
+async function loadAlerts() {
+  try {
+    const d = await fetch('/api/alerts').then(r => r.json());
+    const alerts = d.alerts || [];
+    const render = a => {
+      const text = a.text.replace(/^ALERT:\s*/i,'').replace(/^(HIGH|MEDIUM|LOW)\s*[—\-]\s*/i,'').trim();
+      return `<div class="alert-item"><span class="badge ${a.severity}">${a.severity}</span><span>${text}</span></div>`;
+    };
+    document.getElementById('dashboard-alerts-body').innerHTML =
+      alerts.length ? alerts.slice(0,3).map(render).join('') :
+      '<div class="empty-state">No alerts. Run agent.py then redirect output to alerts.txt</div>';
+    document.getElementById('alerts-body').innerHTML =
+      alerts.length ? alerts.map(render).join('') :
+      '<div class="empty-state">Run: python agent.py annotations.json &gt; alerts.txt</div>';
+    document.getElementById('alert-count-label').textContent = alerts.length ? `${alerts.length} alerts` : '';
+  } catch(e) { console.error(e); }
+}
+
+async function loadTimeline() {
+  try {
+    const d = await fetch('/api/timeline').then(r => r.json());
+    document.getElementById('timeline-content').textContent = d.content || 'No timeline found.';
+  } catch(e) { document.getElementById('timeline-content').textContent = 'Run: python summarize.py annotations.json'; }
+}
+
+async function loadTracks() {
+  try {
+    const rows = await fetch('/api/tracks').then(r => r.json());
+    allTracks = Array.isArray(rows) ? rows : [];
+    renderTracks(allTracks);
+  } catch(e) { console.error(e); }
+}
+
+function renderTracks(tracks) {
+  document.getElementById('track-count-label').textContent = `${tracks.length} track(s)`;
+  document.getElementById('track-tbody').innerHTML = tracks.length
+    ? tracks.map(t => `<tr>
+        <td class="mono">#${t.track_id}</td>
+        <td><span class="cls-badge">${t.class}</span></td>
+        <td class="mono">${fmtTime(t.time_start)}</td>
+        <td class="mono">${fmtTime(t.time_end)}</td>
+        <td class="mono">${t.duration.toFixed(1)}s</td>
+        <td class="mono">${(t.confidence*100).toFixed(0)}%</td></tr>`).join('')
+    : `<tr><td colspan="6"><div class="empty-state">No tracks. Run detect.py then index.py build</div></td></tr>`;
+}
+
+function filterTracks() {
+  const cls = document.getElementById('class-filter').value.toLowerCase().trim();
+  const t0  = parseTime(document.getElementById('t0-filter').value);
+  const t1  = parseTime(document.getElementById('t1-filter').value);
+  let f = allTracks;
+  if (cls) f = f.filter(t => t.class.toLowerCase().includes(cls));
+  if (t0 !== null) f = f.filter(t => t.time_end   >= t0);
+  if (t1 !== null) f = f.filter(t => t.time_start <= t1);
+  renderTracks(f);
+}
+
+function clearFilters() {
+  ['class-filter','t0-filter','t1-filter'].forEach(id => document.getElementById(id).value = '');
+  renderTracks(allTracks);
+}
+
+function handleKey(e) { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+function sendQuick(q) { document.getElementById('chat-input').value = q; sendMessage(); }
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const question = input.value.trim();
+  if (!question) return;
+  input.value = '';
+
+  appendMsg('user', question);
+  chatHistory.push({ role:'user', content: question });
+
+  const btn = document.getElementById('send-btn');
+  btn.disabled = true;
+  const cs = document.getElementById('chat-status');
+  cs.textContent = '● thinking...'; cs.style.color = 'var(--amber)';
+
+  const thinking = appendMsg('agent', '...');
+  try {
+    const resp = await fetch('/api/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ question, history: chatHistory.slice(-6) }),
+    });
+    const data = await resp.json();
+    const answer = data.answer || 'No response.';
+    thinking.querySelector('.msg-body').innerHTML = formatAnswer(answer);
+    chatHistory.push({ role:'agent', content: answer });
+  } catch(e) {
+    thinking.querySelector('.msg-body').textContent = 'Error — is Flask running on port 5000?';
+  }
+
+  btn.disabled = false;
+  cs.textContent = '● ready'; cs.style.color = 'var(--green)';
+  document.getElementById('chat-messages').scrollTop = 9999;
+}
+
+function appendMsg(role, text) {
+  const el = document.createElement('div');
+  el.className = `msg ${role}`;
+  el.innerHTML = `<span class="msg-role">${role}</span><div class="msg-body">${esc(text)}</div>`;
+  document.getElementById('chat-messages').appendChild(el);
+  document.getElementById('chat-messages').scrollTop = 9999;
+  return el;
+}
+
+function formatAnswer(text) {
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/\n/g,'<br>');
+}
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fmtTime(s) { const m=Math.floor(s/60),sec=Math.floor(s%60); return `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`; }
+function parseTime(str) {
+  if (!str||!str.includes(':')) return null;
+  const [m,s]=str.split(':').map(Number);
+  return isNaN(m)||isNaN(s)?null:m*60+s;
+}
+
+init();
+</script>
+</body>
+</html>
