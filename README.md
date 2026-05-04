@@ -27,6 +27,22 @@ Building an automated surveillance pipeline requires balancing heavy computer vi
 
 ---
 
+## 📊 System Architecture & Flow
+
+### System Architecture
+![System Architecture](assets/system_architecture.png)
+
+### Data Pipeline Flowchart
+![Data Pipeline](assets/data_pipeline_flowchart.png)
+
+### Agent Decision Flow
+![Agent Decision Flow](assets/agent_decision_flow.png)
+
+### Component & File Mapping
+![Component Map](assets/component_file_map.png)
+
+---
+
 ## 🤖 AI Tools Integrated & Workflow Impact
 
 This project was built with a deeply integrated AI stack, both in the codebase itself and during the development process:
@@ -39,6 +55,18 @@ This project was built with a deeply integrated AI stack, both in the codebase i
   
 - **AI Coding Assistants (Development Workflow):**
   The entire architecture, debugging of the timestamp logic (manual frame counting to fix YOLO speed bugs), database indexing, and Flask UI design were iteratively pair-programmed using advanced agentic AI coding assistants. This exponentially sped up development, specifically when converting the raw tracking JSON output into a polished, queryable SQL schema and generating the modern frontend UI.
+
+---
+
+## 🌟 Bonus Enhancements
+
+The following bonus features were implemented to provide extra analytical value:
+
+1. **Video Summarization:**
+   `summarize_video.py` generates a high-level natural language summary of the entire video session using the LLM, highlighting peak activity windows and the most significant tracks.
+   
+2. **Conversational Follow-up Q&A:**
+   The `query_agent.py` and the Web UI chat panel support contextual follow-up questions. The agent maintains a rolling conversation history, allowing it to understand references like "tell me more about that person" or "what about the cars?".
 
 ---
 

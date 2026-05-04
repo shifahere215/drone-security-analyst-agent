@@ -126,3 +126,9 @@ Video summary: A surveillance drone captured various objects and vehicles over a
 
 --- VIDEO SUMMARY ---
 Multiple vehicles, including cars and a truck, were present on the scene, with a peak of 116 objects active between 01:10 and 01:20, while a person remained stationary on-screen for the longest duration, from 07:12 to 07:39.
+
+--- VIDEO SUMMARY ---
+Multiple vehicles, including cars #1786, #1797, and #995, as well as a person #1805, were prominent on-screen for extended periods, with peak activity occurring between 01:10 and 01:20.
+
+--- VIDEO SUMMARY ---
+Multiple vehicles, including cars #1786, #1797, and #995, as well as a person #1805, were observed on-screen for extended periods, peaking at 01:10 with 116 active objects.

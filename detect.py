@@ -30,6 +30,7 @@ def main():
         vid_stride=3,       # sample every 3rd frame
         stream=True,        # memory-efficient generator
         persist=True,       # keep track IDs stable across frames
+        show=True,          # open live video window with bounding boxes
         verbose=False,
         # device="mps",    # uncomment on Apple Silicon
         # device="cuda",   # uncomment on NVIDIA GPU
@@ -45,6 +46,12 @@ def main():
 
         # This is the fix — use your own counter, not result's attribute
         ts_s = round((frame_counter * 3) / fps, 2)   # *3 because vid_stride=3
+
+        # Live progress display (every 10 frames)
+        if frame_counter % 10 == 0:
+            m, s = divmod(int(ts_s), 60)
+            n_tracks = len(track_history)
+            print(f"  [{m:02d}:{s:02d}]  frame {frame_counter:>4}  |  {len(result.boxes.id)} objects this frame  |  {n_tracks} unique tracks so far", flush=True)
 
         for box, track_id, cls_id, conf in zip(
             result.boxes.xyxy.tolist(),

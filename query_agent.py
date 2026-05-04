@@ -159,13 +159,18 @@ The user asks a natural-language question about a video.
 You must reply with ONLY a JSON object — no explanation, no markdown fences.
 
 Choose one action from this list:
-  class       → user asks about a specific object type
+  class       → user asks to LIST/SHOW a specific object type (e.g. "show all trucks")
   time        → user asks what happened during a time window
   summary     → user wants an overview / "what happened"
   longest     → user asks what was visible the longest
   count       → user asks how many of something appeared
   peak        → user asks when activity was highest / busiest period
-  freeform    → anything else (answered by LLM directly)
+  freeform    → contextual follow-ups, descriptions, analysis, or anything else
+
+IMPORTANT: Use freeform when:
+  - The question is a follow-up referring to something mentioned earlier (e.g. "tell me more about that", "describe them", "what were they doing")
+  - The question asks for analysis, description, or interpretation
+  - The question uses pronouns like "that person", "them", "it" without specifying a class to list
 
 JSON schema:
 {
@@ -176,12 +181,15 @@ JSON schema:
 }
 
 Examples:
-  "show all trucks"         → {"action":"class","class":"truck","t0":null,"t1":null}
-  "what happened at 00:20?" → {"action":"time","class":null,"t0":20.0,"t1":30.0}
-  "how many cars were seen" → {"action":"count","class":"car","t0":null,"t1":null}
-  "give me an overview"     → {"action":"summary","class":null,"t0":null,"t1":null}
-  "what was there the most" → {"action":"longest","class":null,"t0":null,"t1":null}
-  "when was it busiest"     → {"action":"peak","class":null,"t0":null,"t1":null}
+  "show all trucks"              → {"action":"class","class":"truck","t0":null,"t1":null}
+  "what happened at 00:20?"      → {"action":"time","class":null,"t0":20.0,"t1":30.0}
+  "how many cars were seen"      → {"action":"count","class":"car","t0":null,"t1":null}
+  "give me an overview"          → {"action":"summary","class":null,"t0":null,"t1":null}
+  "what was there the most"      → {"action":"longest","class":null,"t0":null,"t1":null}
+  "when was it busiest"          → {"action":"peak","class":null,"t0":null,"t1":null}
+  "tell me more about that person" → {"action":"freeform","class":null,"t0":null,"t1":null}
+  "describe the suspicious activity" → {"action":"freeform","class":null,"t0":null,"t1":null}
+  "what was the person doing"    → {"action":"freeform","class":null,"t0":null,"t1":null}
 """
 
 TIME_RE = re.compile(r"(\d{1,2}):(\d{2})")
@@ -217,15 +225,40 @@ def freeform_answer(llm: ChatGroq, question: str, ann: dict, history: list) -> s
     """Fallback — let the LLM answer from video context + chat history."""
     tracks  = ann.get("tracks", [])
     counts  = Counter(t["class"] for t in tracks)
+
+    # Top 10 longest-visible tracks (most notable objects)
+    top_tracks = sorted(tracks, key=lambda t: t["last_seen_s"] - t["first_seen_s"], reverse=True)[:10]
+    top_lines = []
+    for t in top_tracks:
+        dur = round(t["last_seen_s"] - t["first_seen_s"], 1)
+        top_lines.append(
+            f"  {t['class']} #{t['track_id']} — visible {mmss(t['first_seen_s'])} to {mmss(t['last_seen_s'])} "
+            f"({dur}s, conf {t['confidence']:.0%})"
+        )
+
+    # Loitering detections (visible > 5s)
+    loiterers = [t for t in tracks if t["last_seen_s"] - t["first_seen_s"] > 5]
+    loiter_lines = []
+    for t in sorted(loiterers, key=lambda t: t["last_seen_s"] - t["first_seen_s"], reverse=True)[:5]:
+        dur = round(t["last_seen_s"] - t["first_seen_s"], 1)
+        loiter_lines.append(
+            f"  {t['class']} #{t['track_id']} loitered for {dur}s at {mmss(t['first_seen_s'])}–{mmss(t['last_seen_s'])}"
+        )
+
     context = (
         f"Video: {ann.get('video')} | Duration: {mmss(ann.get('duration_s', 0))}\n"
-        f"Object counts: { {c: n for c, n in counts.most_common()} }\n"
-        f"Total tracks: {len(tracks)}"
+        f"Total tracks: {len(tracks)}\n"
+        f"Object counts: { {c: n for c, n in counts.most_common(8)} }\n\n"
+        f"Most notable objects (longest on-screen):\n" + "\n".join(top_lines) + "\n\n"
+        f"Loitering detections (visible > 5s):\n" + ("\n".join(loiter_lines) if loiter_lines else "  None")
     )
     messages = [
         SystemMessage(content=(
-            "You are a drone security analyst. Answer questions about the video "
-            "based on the detection data below. Be concise and factual.\n\n"
+            "You are a drone security analyst. Answer questions about the surveillance video "
+            "based on the detection data below. Be specific — reference track IDs, timestamps, "
+            "and durations from the data. When asked to describe a person or object, "
+            "focus on the most notable ones (longest visible, loitering, suspicious). "
+            "Be concise and professional.\n\n"
             f"{context}"
         )),
         *history,

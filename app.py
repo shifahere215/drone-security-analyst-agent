@@ -187,15 +187,22 @@ ROUTER_SYSTEM = """You are a query router for a drone surveillance system.
 Reply with ONLY a JSON object — no explanation, no markdown fences.
 Choose one action: class | time | summary | longest | count | peak | freeform
 
+IMPORTANT:
+- Use 'class' ONLY when user wants to LIST all objects of a type (e.g. "show all trucks")
+- Use 'freeform' for: contextual follow-ups, descriptions, analysis, pronouns like "that person" or "them", or any question asking to describe/explain
+
 JSON schema:
 {"action":"<action>","class":"<cls or null>","t0":<seconds or null>,"t1":<seconds or null>}
 
 Examples:
-"show all trucks"         → {"action":"class","class":"truck","t0":null,"t1":null}
-"what happened at 00:20?" → {"action":"time","class":null,"t0":20.0,"t1":30.0}
-"how many cars"           → {"action":"count","class":"car","t0":null,"t1":null}
-"overview"                → {"action":"summary","class":null,"t0":null,"t1":null}
-"busiest time"            → {"action":"peak","class":null,"t0":null,"t1":null}"""
+"show all trucks"              → {"action":"class","class":"truck","t0":null,"t1":null}
+"what happened at 00:20?"      → {"action":"time","class":null,"t0":20.0,"t1":30.0}
+"how many cars"                → {"action":"count","class":"car","t0":null,"t1":null}
+"overview"                     → {"action":"summary","class":null,"t0":null,"t1":null}
+"busiest time"                 → {"action":"peak","class":null,"t0":null,"t1":null}
+"tell me more about that person" → {"action":"freeform","class":null,"t0":null,"t1":null}
+"describe the suspicious activity" → {"action":"freeform","class":null,"t0":null,"t1":null}
+"what was he wearing"          → {"action":"freeform","class":null,"t0":null,"t1":null}"""
 
 def run_structured_query(intent: dict, ann: dict) -> str:
     action = intent.get("action", "freeform")
@@ -334,19 +341,46 @@ def api_chat():
     if answer is None and llm:
         tracks = ann.get("tracks", [])
         counts = Counter(t["class"] for t in tracks)
+
+        # Top 10 longest-visible tracks
+        top_tracks = sorted(tracks, key=lambda t: t["last_seen_s"] - t["first_seen_s"], reverse=True)[:10]
+        top_lines = [
+            f"  {t['class']} #{t['track_id']} — {mmss(t['first_seen_s'])} to {mmss(t['last_seen_s'])} "
+            f"({round(t['last_seen_s']-t['first_seen_s'],1)}s, conf {t['confidence']:.0%})"
+            for t in top_tracks
+        ]
+        # Loitering detections
+        loiterers = sorted(
+            [t for t in tracks if t["last_seen_s"] - t["first_seen_s"] > 5],
+            key=lambda t: t["last_seen_s"] - t["first_seen_s"], reverse=True
+        )[:5]
+        loiter_lines = [
+            f"  {t['class']} #{t['track_id']} loitered {round(t['last_seen_s']-t['first_seen_s'],1)}s "
+            f"at {mmss(t['first_seen_s'])}–{mmss(t['last_seen_s'])}"
+            for t in loiterers
+        ]
         context = (
             f"Video: {ann.get('video')} | Duration: {mmss(ann.get('duration_s', 0))}\n"
-            f"Object counts: {dict(counts.most_common())}\n"
-            f"Total tracks: {len(tracks)}"
+            f"Total tracks: {len(tracks)}\n"
+            f"Object counts: {dict(counts.most_common(8))}\n\n"
+            f"Most notable objects (longest on-screen):\n" + "\n".join(top_lines) + "\n\n"
+            f"Loitering detections (visible >5s):\n" + ("\n".join(loiter_lines) or "  None")
         )
         msgs = [SystemMessage(content=(
-            "You are a drone security analyst. Answer questions about the video "
-            "using the detection data below. Be concise.\n\n" + context
+            "You are a drone security analyst reviewing bounding-box tracking data from a YOLO detector. "
+            "You do NOT have access to raw video frames or pixel-level visual information (colours, clothing, faces). "
+            "When asked about appearance, clearly state this limitation and instead describe what IS known: "
+            "track ID, timestamps, duration on screen, bounding box position, and confidence. "
+            "Focus analysis on the most notable detections — longest-visible objects and loitering events. "
+            "Be specific, reference track IDs and timestamps.\n\n" + context
         ))]
         for h in history[-6:]:
             msgs.append(HumanMessage(content=h.get("content", "")))
         msgs.append(HumanMessage(content=question))
-        answer = llm.invoke(msgs).content.strip()
+        try:
+            answer = llm.invoke(msgs).content.strip()
+        except Exception as e:
+            answer = f"LLM error: {e}"
     elif answer is None:
         # No LLM available at all — rule-based fallback
         tracks  = ann.get("tracks", [])
